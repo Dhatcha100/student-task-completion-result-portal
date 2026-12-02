@@ -1,0 +1,672 @@
+<html>
+    <head>
+        <title>Task Completion Result</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #e0eafc, #cfdef3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.search {
+    background: white;
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+    text-align: center;
+}
+
+.search::before {
+    content: "STUDENT TASK COMPLETION REPORT";
+    display: block;
+    font-size: 25px;
+    font-weight: 800;
+    color: #243b6b;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 65%;
+    padding: 14px;
+    border: 2px solid #d5ddeb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 16px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #4169e1;
+    box-shadow: 0 0 8px rgba(65, 105, 225, 0.2);
+}
+
+button {
+    padding: 14px 25px;
+    margin-left: 8px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #4169e1, #6a5acd);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(65, 105, 225, 0.3);
+}
+
+#result {
+    margin-top: 30px;
+    overflow-x: auto;
+}
+
+#result h2 {
+    color: #243b6b;
+    margin-bottom: 20px;
+    font-size: 23px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #243b6b;
+    color: white;
+    padding: 15px 10px;
+    font-size: 14px;
+}
+
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid #e5eaf2;
+    color: #333;
+    font-size: 15px;
+}
+
+tr:hover td {
+    background: #edf3ff;
+}
+
+td:last-child {
+    color: #16834a;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .search {
+        padding: 20px 12px;
+    }
+
+    .search::before {
+        font-size: 19px;
+    }
+
+    input {
+        width: 100%;
+        margin-bottom: 12px;
+    }
+
+    button {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    th, td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+}
+</style>
+
+    </head>
+    <body>
+        <div class="search">
+            <input type="text" id="input" placeholder="search with register number">
+            <button onclick="search()">Get it</button>
+            <div id="result">
+            </div>
+        </div>
+        <script>
+            let data = {
+    "26MCA001": {
+        reg: "26MCA001",
+        name: "Abitha sree. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA002": {
+        reg: "26MCA002",
+        name: "Ajay. G",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 13,
+        percentage1: 93,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 10,
+        percentage2: 91
+    },
+
+    "26MCA003": {
+        reg: "26MCA003",
+        name: "Anjana. R",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA004": {
+        reg: "26MCA004",
+        name: "Arhantha Varma",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 4,
+        percentage1: 29,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 1,
+        percentage2: 9
+    },
+
+    "26MCA005": {
+        reg: "26MCA005",
+        name: "Arthi . N",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 10,
+        percentage2: 91
+    },
+
+    "26MCA006": {
+        reg: "26MCA006",
+        name: "Arulprakash. k",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 10,
+        percentage1: 71,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 9,
+        percentage2: 82
+    },
+
+    "26MCA007": {
+        reg: "26MCA007",
+        name: "Barani Priya. M",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA008": {
+        reg: "26MCA008",
+        name: "Bathmesh. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA009": {
+        reg: "26MCA009",
+        name: "Chitra Prabha. E",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA010": {
+        reg: "26MCA010",
+        name: "Dharshini. K",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA011": {
+        reg: "26MCA011",
+        name: "Dharshini. T",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA012": {
+        reg: "26MCA012",
+        name: "Hema. A",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA013": {
+        reg: "26MCA013",
+        name: "Kanneeswari. P",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA014": {
+        reg: "26MCA014",
+        name: "Kiruthikashree. A",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA015": {
+        reg: "26MCA015",
+        name: "Kumarathal.K",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 13,
+        percentage1: 93,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 9,
+        percentage2: 82
+    },
+
+    "26MCA016": {
+        reg: "26MCA016",
+        name: "Madesh. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 6,
+        percentage1: 43,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 2,
+        percentage2: 18
+    },
+
+    "26MCA017": {
+        reg: "26MCA017",
+        name: "MithraVintha. R",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA018": {
+        reg: "26MCA018",
+        name: "Mohammed sherif. R",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 13,
+        percentage1: 93,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 9,
+        percentage2: 82
+    },
+
+    "26MCA019": {
+        reg: "26MCA019",
+        name: "Mohanapriya. G.S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA020": {
+        reg: "26MCA020",
+        name: "Natrajan M",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 8,
+        percentage1: 57,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 6,
+        percentage2: 55
+    },
+
+    "26MCA021": {
+        reg: "26MCA021",
+        name: "Nitin. R",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA022": {
+        reg: "26MCA022",
+        name: "Prabhu Raj. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 7,
+        percentage1: 50,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 9,
+        percentage2: 82
+    },
+
+    "26MCA023": {
+        reg: "26MCA023",
+        name: "Prakash",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 12,
+        percentage1: 86,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 10,
+        percentage2: 91
+    },
+
+    "26MCA024": {
+        reg: "26MCA024",
+        name: "Rino Thomas. P",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA025": {
+        reg: "26MCA025",
+        name: "Riyas Ali. H",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA026": {
+        reg: "26MCA026",
+        name: "Sangeetha. K",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA027": {
+        reg: "26MCA027",
+        name: "Santhosh kumar. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 13,
+        percentage1: 93,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA028": {
+        reg: "26MCA028",
+        name: "Sarvesh",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA029": {
+        reg: "26MCA029",
+        name: "Sasmitha. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 9,
+        percentage2: 82
+    },
+
+    "26MCA030": {
+        reg: "26MCA030",
+        name: "Shankar Kumar. B",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA031": {
+        reg: "26MCA031",
+        name: "Sivani. R",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA032": {
+        reg: "26MCA032",
+        name: "Varshini A",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA033": {
+        reg: "26MCA033",
+        name: "Varshini T",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA034": {
+        reg: "26MCA034",
+        name: "Varun Kumar .V",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 9,
+        percentage1: 64,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 7,
+        percentage2: 64
+    },
+
+    "26MCA035": {
+        reg: "26MCA035",
+        name: "VASANTH",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 14,
+        percentage1: 100,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    },
+
+    "26MCA036": {
+        reg: "26MCA036",
+        name: "Viswath Kumar. A",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 7,
+        percentage1: 50,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 7,
+        percentage2: 64
+    },
+
+    "26MCA037": {
+        reg: "26MCA037",
+        name: "Yuvadeep. S",
+        s1: "UI/UX",
+        totalTask1: 14,
+        completedTask1: 13,
+        percentage1: 93,
+        s2: "FF",
+        totalTask2: 11,
+        completedTask2: 11,
+        percentage2: 100
+    }
+};
+function search()
+{      
+let reg=document.getElementById("input").value.toUpperCase();
+            if(data[reg])
+            {
+                if(reg=="" || reg=="  ")
+            {
+                alert("Please Enter the register no");
+                return;
+            }
+             
+            document.getElementById("result").innerHTML=`
+            <h2>${data[reg].name}</h2>
+            <table>
+                <tr>
+                <th>Subject</th><th>Task Assigned</th><th>Task Completed</th><th>Percentage</th>    
+                </tr>
+                <tr>
+                    <td>${data[reg].s1}</td><td>${data[reg].totalTask1}</td><td>${data[reg].completedTask1}</td><td>${data[reg].percentage1}%</td>
+                    </tr>
+
+                <tr>
+                    <td>${data[reg].s2}</td><td>${data[reg].totalTask2}</td><td>${data[reg].completedTask2}</td><td>${data[reg].percentage2}%</td>
+                    </tr>
+            </table>
+            <a href="https://docs.google.com/spreadsheets/d/1hlMJ3l7j2RtD_I9qhRgk1g1Kcbgw4lKfZVhwMs1i5lg/edit?usp=sharing">Task Submission Report</a>
+            `;
+
+            }
+            else 
+            {
+                alert("Your Register number is not valid");
+                return;
+            }
+        }     
+      </script>
+    </body>
+</html>
